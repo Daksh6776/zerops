@@ -1,0 +1,17 @@
+zerops:
+  - setup: app
+    run:
+      base: docker@latest
+      prepareCommands:
+        - docker image pull ghcr.io/open-webui/open-webui:slim
+      start: >
+        docker run --rm --network=host
+        -e PORT=8080
+        -e WEBUI_SECRET_KEY=fa43c11d6af802b1fbb0983aab014ad03fe23f0c1ded1d26af87d7988cc7ec4b
+        -e OPENAI_API_BASE_URL=https://integrate.api.nvidia.com/v1
+        -e OPENAI_API_KEY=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
+        -e DATABASE_URL=postgresql://neondb_owner:npg_AKPCYe5hr2dc@ep-divine-glade-bieb4gbg-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+        ghcr.io/open-webui/open-webui:slim
+      ports:
+        - port: 8080
+          httpSupport: true
